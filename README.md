@@ -76,8 +76,8 @@ A team course project, built with Python, pandas and scikit-learn. Scores are ma
 
 ### More
 
-- [**AeroKING**](https://github.com/juremartinic02/flight-finder-app) searches flights through the Amadeus API and caches repeated searches. Spring Boot, WebFlux, React and Docker.
-- [**BusStopSplit**](https://github.com/juremartinic02/BusStopSplit-infokup) showed Split's buses live on a map, from the GPS hardware to the web app. 4th place at Croatia's national software competition in 2020.
+- [**AeroKING**](https://github.com/jurenzzy/flight-finder-app) searches flights through the Amadeus API and caches repeated searches. Spring Boot, WebFlux, React and Docker.
+- [**BusStopSplit**](https://github.com/jurenzzy/BusStopSplit-infokup) showed Split's buses live on a map, from the GPS hardware to the web app. 4th place at Croatia's national software competition in 2020.
 - [**DLSS 5 image comparison**](https://github.com/jurenzzy/Racunalna-grafika-seminar) measures how much a game image changes when DLSS 5 is on. Made for a seminar paper with L. Nedoklan.
 
 ## Contact
