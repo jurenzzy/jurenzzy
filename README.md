@@ -1,6 +1,6 @@
 # Jure Martinić
 
-Software engineer at Abysalto in Split, Croatia, and a master's student in computer science at FESB, University of Split. At work I build Java and Spring Boot APIs. At university I connect real objects to simulated ones.
+Software engineer at Abysalto and master's student in computer science at FESB, in Split, Croatia.
 
 **The warehouse below works. Choose a box and the robot will fetch it.**
 
@@ -15,7 +15,7 @@ Software engineer at Abysalto in Split, Croatia, and a master's student in compu
 <kbd>&nbsp;<s>B1</s>&nbsp;</kbd> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B2&amp;body=Press+Create+and+the+robot+will+fetch+box+B2.+This+issue+closes+by+itself."><kbd>&nbsp;B2&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B3&amp;body=Press+Create+and+the+robot+will+fetch+box+B3.+This+issue+closes+by+itself."><kbd>&nbsp;B3&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B4&amp;body=Press+Create+and+the+robot+will+fetch+box+B4.+This+issue+closes+by+itself."><kbd>&nbsp;B4&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B5&amp;body=Press+Create+and+the+robot+will+fetch+box+B5.+This+issue+closes+by+itself."><kbd>&nbsp;B5&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B6&amp;body=Press+Create+and+the+robot+will+fetch+box+B6.+This+issue+closes+by+itself."><kbd>&nbsp;B6&nbsp;</kbd></a>
 </p>
 
-<p align="center">1 box delivered so far. Latest picks: <a href="https://github.com/jurenzzy">jurenzzy</a> (B1).</p>
+<p align="center">1 box delivered, 9 left on the racks. Latest picks: <a href="https://github.com/jurenzzy">jurenzzy</a> (B1).</p>
 <!-- warehouse:end -->
 
 <details>
@@ -24,9 +24,28 @@ Software engineer at Abysalto in Split, Croatia, and a master's student in compu
 
 Each button opens a short GitHub issue. Press **Create**, and a [GitHub Action](.github/workflows/warehouse.yml) plans the shortest route along the floor lines, redraws the scene as an animated SVG and closes the issue. It usually takes less than a minute, then you can refresh this page.
 
-The [whole program](warehouse/warehouse.py) is one Python file with no dependencies.
+The [whole game](warehouse/warehouse.py) is one Python file with no dependencies.
 
 </details>
+
+## About me
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/assets/story-dark.svg">
+  <img src="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/assets/story-light.svg" width="100%" alt="A bus drives along my route so far. 2017, first code at a coding school. 2020, bus tracker, 4th in Croatia. 2025, Java backend at Abysalto. 2026, digital twin, my bachelor's thesis. Next stop in 2028, a master's degree.">
+</picture>
+</p>
+
+At 16 I built live bus tracking for Split, because the city had none. I did all of it myself: the GPS hardware, the web app and the map. It came 4th in Croatia and earned me a direct place at university.
+
+I still like problems where software has to keep up with the real world. That is how my bachelor's thesis ended up with a cardboard box on my desk and its copy in a simulated warehouse.
+
+At Abysalto I build Java and Spring Boot backends on IBM Db2.
+
+- **Backend:** Java, Spring Boot, REST APIs, SQL, Docker
+- **Simulation and vision:** NVIDIA Isaac Sim, OpenUSD, OpenCV, MQTT
+- **Also:** Python, C#, React, Arduino
 
 ## Projects
 
@@ -42,9 +61,18 @@ Built with Python, Isaac Sim, OpenUSD, OpenCV and MQTT.
 
 ### [Which floor is the robot driving on?](https://github.com/jurenzzy/Uvod-u-podatkovnu-znanost-projekt)
 
-Recognising eight floor surfaces from a robot's motion sensor. With a random split the model looks excellent, with a macro F1 of 0.89. On recordings it has never seen, the same setup scores 0.38, because it learned to recognise the recording and not the floor. Without the misleading features it reaches 0.46 on unseen recordings.
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/assets/floors-dark.svg">
+  <img src="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/assets/floors-light.svg" width="100%" alt="The same robot on four floors, shaking with real recordings. The model recognises soft tiles with a score of 0.80, wood 0.62, concrete 0.57 and carpet 0.04.">
+</picture>
+</p>
 
-A team course project, built with Python, pandas and scikit-learn.
+Recognising eight floor surfaces from a robot's motion sensor. The robots above shake with real recordings, and the number says how well the model recognises that floor, where 1 is perfect.
+
+With a random split the model looks excellent, with an average score of 0.89. On recordings it has never seen, the same setup scores 0.38, because it learned to recognise the recording and not the floor. Without the misleading features it reaches 0.46 on unseen recordings.
+
+A team course project, built with Python, pandas and scikit-learn. Scores are macro F1.
 
 ### More
 

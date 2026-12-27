@@ -25,6 +25,7 @@ GLYPHS = json.loads((ROOT / "warehouse" / "glyphs.json").read_text("utf-8"))
 README = ROOT / "README.md"
 BOARD = ROOT / "board"
 REPO = "jurenzzy/jurenzzy"
+OWNER = REPO.split("/")[0]
 IMAGES = f"https://raw.githubusercontent.com/{REPO}/main/board"
 
 # --- layout, in floor units ---------------------------------------------------
@@ -405,8 +406,11 @@ def apply_pick(state, bay, user):
     state["revision"] += 1
     state["last"] = {"bay": bay, "user": user}
     state["recent"] = ([{"bay": bay, "user": user}] + state["recent"])[:5]
+    pickers = state["pickers"]
+    pickers[user] = pickers.get(user, 0) + 1
     reply = (f"The robot is on its way to {bay}. Its route is {route_length(bay):.0f} floor tiles, "
-             f"there and back.\n\nSee it on [my profile](https://github.com/{REPO.split('/')[0]}).")
+             f"there and back.\n\nSee it on [my profile](https://github.com/{OWNER}), "
+             "and send a friend for the next box.")
     if not state["stock"]:
         state["stock"] = list(BAYS)
         reply += "\n\nThat was the last box, so the racks have been refilled."
@@ -437,7 +441,8 @@ def controls(state):
         n = state["delivered"]
         who = ", ".join(f'<a href="https://github.com/{p["user"]}">{p["user"]}</a> ({p["bay"]})'
                         for p in state["recent"])
-        news = f"{n} {'box' if n == 1 else 'boxes'} delivered so far. Latest picks: {who}."
+        news = (f"{n} {'box' if n == 1 else 'boxes'} delivered, {len(state['stock'])} left on the racks. "
+                f"Latest picks: {who}.")
     else:
         news = "Nobody has sent the robot yet, so this is a test run. Yours will be the first pick."
     return f"""<picture>
@@ -450,7 +455,27 @@ def controls(state):
 {row(RACK_B)}
 </p>
 
-<p align="center">{news}</p>"""
+<p align="center">{news}</p>{leaderboard(state)}"""
+
+
+def leaderboard(state):
+    """The ten busiest visitors. I leave myself out."""
+    visitors = [(n, user) for user, n in state["pickers"].items() if user != OWNER]
+    if not visitors:
+        return ""
+    visitors.sort(key=lambda v: (-v[0], v[1].lower()))
+    rows = "\n".join(f"| [{user}](https://github.com/{user}) | {n} |" for n, user in visitors[:10])
+    return f"""
+
+<details>
+<summary>Leaderboard</summary>
+<br>
+
+| Visitor | Boxes |
+| :-- | --: |
+{rows}
+
+</details>"""
 
 
 def render(state):
@@ -514,6 +539,10 @@ def main():
     if command not in ("render", "collect"):
         sys.exit(__doc__)
     state = json.loads(STATE.read_text("utf-8"))
+    if "pickers" not in state:           # saved before there was a leaderboard
+        state["pickers"] = {}
+        for pick in state["recent"]:
+            state["pickers"][pick["user"]] = state["pickers"].get(pick["user"], 0) + 1
     if command == "collect":
         collect(state)
     render(state)

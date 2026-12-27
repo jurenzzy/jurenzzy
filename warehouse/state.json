@@ -22,5 +22,8 @@
       "bay": "B1",
       "user": "jurenzzy"
     }
-  ]
+  ],
+  "pickers": {
+    "jurenzzy": 1
+  }
 }
