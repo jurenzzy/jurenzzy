@@ -1,13 +1,12 @@
 {
-  "revision": 0,
-  "delivered": 0,
+  "revision": 1,
+  "delivered": 1,
   "pallet": 1,
   "stock": [
     "A1",
     "A2",
     "A3",
     "A4",
-    "B1",
     "B2",
     "B3",
     "B4",
@@ -15,8 +14,13 @@
     "B6"
   ],
   "last": {
-    "bay": "B3",
-    "user": ""
+    "bay": "B1",
+    "user": "jurenzzy"
   },
-  "recent": []
+  "recent": [
+    {
+      "bay": "B1",
+      "user": "jurenzzy"
+    }
+  ]
 }

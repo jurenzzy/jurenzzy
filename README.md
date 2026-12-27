@@ -6,16 +6,16 @@ Software engineer at Abysalto in Split, Croatia, and a master's student in compu
 
 <!-- warehouse:start -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/board/0-dark.svg">
-  <img src="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/board/0-light.svg" width="100%" alt="A warehouse seen from above. A robot takes box B3 from the rack to the outbound pallet.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/board/1-dark.svg">
+  <img src="https://raw.githubusercontent.com/jurenzzy/jurenzzy/main/board/1-light.svg" width="100%" alt="A warehouse seen from above. A robot takes box B1 from the rack to the outbound pallet.">
 </picture>
 
 <p align="center">
 <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+A1&amp;body=Press+Create+and+the+robot+will+fetch+box+A1.+This+issue+closes+by+itself."><kbd>&nbsp;A1&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+A2&amp;body=Press+Create+and+the+robot+will+fetch+box+A2.+This+issue+closes+by+itself."><kbd>&nbsp;A2&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+A3&amp;body=Press+Create+and+the+robot+will+fetch+box+A3.+This+issue+closes+by+itself."><kbd>&nbsp;A3&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+A4&amp;body=Press+Create+and+the+robot+will+fetch+box+A4.+This+issue+closes+by+itself."><kbd>&nbsp;A4&nbsp;</kbd></a><br>
-<a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B1&amp;body=Press+Create+and+the+robot+will+fetch+box+B1.+This+issue+closes+by+itself."><kbd>&nbsp;B1&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B2&amp;body=Press+Create+and+the+robot+will+fetch+box+B2.+This+issue+closes+by+itself."><kbd>&nbsp;B2&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B3&amp;body=Press+Create+and+the+robot+will+fetch+box+B3.+This+issue+closes+by+itself."><kbd>&nbsp;B3&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B4&amp;body=Press+Create+and+the+robot+will+fetch+box+B4.+This+issue+closes+by+itself."><kbd>&nbsp;B4&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B5&amp;body=Press+Create+and+the+robot+will+fetch+box+B5.+This+issue+closes+by+itself."><kbd>&nbsp;B5&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B6&amp;body=Press+Create+and+the+robot+will+fetch+box+B6.+This+issue+closes+by+itself."><kbd>&nbsp;B6&nbsp;</kbd></a>
+<kbd>&nbsp;<s>B1</s>&nbsp;</kbd> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B2&amp;body=Press+Create+and+the+robot+will+fetch+box+B2.+This+issue+closes+by+itself."><kbd>&nbsp;B2&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B3&amp;body=Press+Create+and+the+robot+will+fetch+box+B3.+This+issue+closes+by+itself."><kbd>&nbsp;B3&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B4&amp;body=Press+Create+and+the+robot+will+fetch+box+B4.+This+issue+closes+by+itself."><kbd>&nbsp;B4&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B5&amp;body=Press+Create+and+the+robot+will+fetch+box+B5.+This+issue+closes+by+itself."><kbd>&nbsp;B5&nbsp;</kbd></a> <a href="https://github.com/jurenzzy/jurenzzy/issues/new?title=pick%3A+B6&amp;body=Press+Create+and+the+robot+will+fetch+box+B6.+This+issue+closes+by+itself."><kbd>&nbsp;B6&nbsp;</kbd></a>
 </p>
 
-<p align="center">Nobody has sent the robot yet, so this is a test run. Yours will be the first pick.</p>
+<p align="center">1 box delivered so far. Latest picks: <a href="https://github.com/jurenzzy">jurenzzy</a> (B1).</p>
 <!-- warehouse:end -->
 
 <details>
