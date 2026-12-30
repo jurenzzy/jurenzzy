@@ -125,7 +125,7 @@ OX, OY, CX, CY, CZ = 527, 104, 58, 29, 62
 
 LIGHT = dict(
     floor="#E6EAEE", floor_l="#C2CAD3", floor_r="#B1BAC5", grid="#D8DEE4", line="#B4BEC9",
-    paint="#7D8896", tape="#F2BE22", route="#1F6FEB",
+    paint="#66727F", tape="#F2BE22", route="#1F6FEB",
     rack=("#4C82D8", "#2F63B8", "#264F95"), deck=("#C9D1DA", "#A9B4C0", "#98A4B2"),
     stock=("#BAC4CF", "#A0ACB9", "#8D9AA8"),
     box=("#DDB483", "#C4965F", "#AB7F4B"), seal="#EED3AF",
@@ -395,9 +395,9 @@ LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 def apply_pick(state, bay, user):
     """Take one box. Returns the reply for the visitor."""
     if bay not in BAYS:
-        return "There is no bay with that name. Pick one from the profile page."
+        return f"There is no box {bay}. {still_there(state)}"
     if bay not in state["stock"]:
-        return f"Bay {bay} is already empty. Pick another one from the profile page."
+        return f"Somebody was faster, box {bay} is already gone. {still_there(state)}"
     if state["delivered"] == 0 or state["pallet"] == len(BAYS):
         state["pallet"] = 0              # clear the test run, or send the full pallet off
     state["stock"].remove(bay)
@@ -408,13 +408,18 @@ def apply_pick(state, bay, user):
     state["recent"] = ([{"bay": bay, "user": user}] + state["recent"])[:5]
     pickers = state["pickers"]
     pickers[user] = pickers.get(user, 0) + 1
-    reply = (f"The robot is on its way to {bay}. Its route is {route_length(bay):.0f} floor tiles, "
-             f"there and back.\n\nSee it on [my profile](https://github.com/{OWNER}), "
-             "and send a friend for the next box.")
+    # Visitors read this after the new picture is saved, so the trip is ready to watch.
+    reply = (f"Box {bay} is on the pallet. The robot drove {route_length(bay):.0f} floor tiles to get it.\n\n"
+             f"[Watch the trip on my profile](https://github.com/{OWNER}), and send a friend for the next box.")
     if not state["stock"]:
         state["stock"] = list(BAYS)
         reply += "\n\nThat was the last box, so the racks have been refilled."
     return reply
+
+
+def still_there(state):
+    """Offers the boxes that can still be picked."""
+    return "You can still pick " + ", ".join(f"[{b}]({pick_link(b)})" for b in state["stock"]) + "."
 
 
 def pick_link(bay):
@@ -426,14 +431,16 @@ def pick_link(bay):
 
 
 def controls(state):
+    """The picture and its buttons, in the same order as the racks from left to right."""
     def row(bays):
+        """The line breaks make the keys tall enough to hit with a thumb."""
         keys = []
         for b in bays:
             if b in state["stock"]:
-                keys.append(f'<a href="{pick_link(b).replace("&", "&amp;")}"><kbd>&nbsp;{b}&nbsp;</kbd></a>')
+                keys.append(f'<a href="{pick_link(b).replace("&", "&amp;")}"><kbd><br>&nbsp;{b}&nbsp;<br><br></kbd></a>')
             else:
-                keys.append(f"<kbd>&nbsp;<s>{b}</s>&nbsp;</kbd>")
-        return " ".join(keys)
+                keys.append(f"<kbd><br>&nbsp;<s>{b}</s>&nbsp;<br><br></kbd>")
+        return "&nbsp;".join(keys)
 
     r, bay = state["revision"], state["last"]["bay"]
     alt = f"A warehouse seen from above. A robot takes box {bay} from the rack to the outbound pallet."
@@ -441,7 +448,7 @@ def controls(state):
         n = state["delivered"]
         who = ", ".join(f'<a href="https://github.com/{p["user"]}">{p["user"]}</a> ({p["bay"]})'
                         for p in state["recent"])
-        news = (f"{n} {'box' if n == 1 else 'boxes'} delivered, {len(state['stock'])} left on the racks. "
+        news = (f"{n} {'box' if n == 1 else 'boxes'} delivered, {len(state['stock'])} still on the racks. "
                 f"Latest picks: {who}.")
     else:
         news = "Nobody has sent the robot yet, so this is a test run. Yours will be the first pick."
@@ -451,11 +458,11 @@ def controls(state):
 </picture>
 
 <p align="center">
-{row(RACK_A)}<br>
-{row(RACK_B)}
+{row(RACK_A[::-1])}&emsp; {row(RACK_B)}
 </p>
 
-<p align="center">{news}</p>{leaderboard(state)}"""
+<p align="center">Click a box, press <b>Create</b>, and refresh this page in a minute.<br>
+{news}</p>{leaderboard(state)}"""
 
 
 def leaderboard(state):
@@ -517,7 +524,7 @@ def collect(state):
         match = PICK.fullmatch(issue["title"])
         user = (issue.get("author") or {}).get("login", "")
         if not match:
-            reply = "I could not read that pick. Use one of the buttons on the profile page."
+            reply = f"I couldn't tell which box you want. {still_there(state)}"
         elif not LOGIN.fullmatch(user):
             reply = "Only personal accounts can send the robot."
         else:

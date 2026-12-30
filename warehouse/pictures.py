@@ -88,7 +88,7 @@ def story(c, ink, windows):
             style += (f".stop{i}{{animation:stop{i} {total:.2f}s linear infinite}}"
                       f"@keyframes stop{i}{{0%,{max(a - .5, 0):.2f}%{{opacity:{int(i == 0)}}}{a + .5:.2f}%,100%{{opacity:1}}}}")
             body.append(f'<circle class="stop{i}" cx="{x}" cy="{rail}" r="6" fill="{c["tape"]}"/>')
-        muted = c["paint"]
+        muted = c["note"]
         body.append(text(year, x - 12, rail + 54, 30, muted if ahead else c["route"]))
         body.append(text(name, x - 12, rail + 94, 38, muted if ahead else ink))
         body.append(text(detail, x - 12, rail + 128, 27, muted))
@@ -159,8 +159,8 @@ def floors(c, ink, dark):
 
 
 def main():
-    for name, colours, ink, windows in (("light", dict(LIGHT, page="#FFFFFF"), "#1F2328", "#26405F"),
-                                        ("dark", dict(DARK, page="#0D1117"), "#F0F6FC", "#0F1B2A")):
+    for name, colours, ink, windows in (("light", dict(LIGHT, page="#FFFFFF", note="#59636E"), "#1F2328", "#26405F"),
+                                        ("dark", dict(DARK, page="#0D1117", note="#9198A1"), "#F0F6FC", "#0F1B2A")):
         (ASSETS / f"story-{name}.svg").write_text(story(colours, ink, windows), "utf-8")
         (ASSETS / f"floors-{name}.svg").write_text(floors(colours, ink, name == "dark"), "utf-8")
 
